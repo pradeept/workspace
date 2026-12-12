@@ -73,7 +73,8 @@ Keep the interface to a login page, one document list with filename search and t
 
 **`pnpm test:browser`** exercises the seeded accounts in headless Google Chrome against a running app at `http://127.0.0.1:3130` (`APP_URL` overrides). It uploads a disposable TXT, shares it through Alice → Charlie → David, verifies a mobile viewer download, then observes a public preview disappear on trash, return on restore, and expire while open. Only its own test link has its expiry shortened; the test permanently removes its document afterward.
 
-**Limitations:** The app is designed for a small local workspace. Policy-changing writes serialize on one MongoDB lock to give upload finalization a clear ordering against revocation. Files are capped at 5,000,000 bytes; PDF validation checks the signature rather than parsing the whole file. Read-only preview cannot prevent saving content already received. There is no ownership transfer, deomotion of admins, hash based file verifcation.
+## Limitations:
+The app is designed for a small local workspace. Policy-changing writes serialize on one MongoDB lock to give upload finalization a clear ordering against revocation. Files are capped at 5,000,000 bytes; PDF validation checks the signature rather than parsing the whole file. Read-only preview cannot prevent saving content already received. There is no ownership transfer, deomotion of admins, hash based file verifcation.
 
 
 ## Threat Model Note:
