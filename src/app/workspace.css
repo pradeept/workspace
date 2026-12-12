@@ -1,0 +1,305 @@
+@import "tailwindcss";
+:root {
+  --ink: oklch(0.22 0.016 110);
+  --muted: oklch(0.43 0.015 110);
+  --accent: oklch(0.39 0.08 110);
+  --soft: oklch(0.96 0.02 110);
+  --line: oklch(0.86 0.012 110);
+  --white: oklch(1 0 0);
+  --danger: oklch(0.42 0.16 30);
+  color: var(--ink);
+  background: var(--white);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+.fileButton {
+  cursor: pointer;
+}
+button,
+select,
+input,
+.fileButton {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  background: var(--white);
+}
+button:hover,
+a:hover,
+.fileButton:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:focus-visible,
+.fileButton:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+header {
+  padding: 1rem clamp(1rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.brand,
+.toolbar,
+.filters,
+.heading,
+.panelhead,
+.line,
+.docrow,
+.tabletop {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.brand svg {
+  color: var(--accent);
+  flex: none;
+}
+.wrap,
+.filters {
+  flex-wrap: wrap;
+}
+.account,
+.filetype {
+  font-size: 0.86rem;
+}
+.account {
+  text-transform: capitalize;
+}
+.quiet {
+  border-color: transparent;
+}
+.workspace {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+nav {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+nav button {
+  border-color: transparent;
+}
+nav button[aria-current] {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+.heading,
+.panelhead,
+.docrow,
+.line,
+.tabletop {
+  justify-content: space-between;
+}
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 1.35rem;
+}
+h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+}
+.muted,
+small,
+.tabletop {
+  color: var(--muted);
+}
+.muted {
+  margin: 0.45rem 0 1rem;
+}
+.primary,
+.fileButton {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.primary:hover,
+.fileButton:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.fileButton {
+  display: inline-block;
+  position: relative;
+}
+.fileButton input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.filters {
+  margin: 1.5rem 0;
+}
+.filters input {
+  max-width: 100%;
+  width: 24rem;
+}
+.tabletop,
+.docrow,
+.line {
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+.tabletop {
+  font-size: 0.85rem;
+}
+.docrow {
+  min-height: 5rem;
+}
+.docrow > div,
+.line > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.filetype {
+  color: var(--accent);
+  margin-right: 0.6rem;
+}
+.filename {
+  font-weight: 650;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+small {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+.empty {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: oklch(0.17 0.01 110/0.36);
+}
+.panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(38rem, 100%);
+  background: var(--white);
+  overflow: auto;
+  padding: 1.6rem;
+}
+.panelhead {
+  align-items: flex-start;
+}
+.panelhead h2 {
+  overflow-wrap: anywhere;
+}
+.panel section {
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--line);
+}
+label:not(.fileButton, .line, .check) {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.8rem 0;
+}
+.check {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin: 0.65rem 0.8rem 0.85rem 0;
+}
+.danger,
+[role="alert"] {
+  color: var(--danger);
+}
+[role="alert"] {
+  padding: 0.6rem 0;
+}
+a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.login {
+  max-width: 26rem;
+  margin: 10vh auto;
+  padding: 1.25rem;
+}
+.login .brand {
+  margin-bottom: 3rem;
+}
+.login .primary {
+  width: 100%;
+  margin-top: 0.65rem;
+}
+.preview {
+  width: 100%;
+  height: 72vh;
+  border: 1px solid var(--line);
+}
+@media (max-width: 580px) {
+  header,
+  .heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  nav {
+    margin-bottom: 1.6rem;
+  }
+  .panel {
+    padding: 1rem;
+  }
+  .filters input {
+    width: 100%;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+  .docrow {
+    align-items: flex-start;
+  }
+  header .toolbar {
+    margin-left: auto;
+  }
+}

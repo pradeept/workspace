@@ -1,0 +1,32 @@
+{
+  "name": "secure-doc-workspace",
+  "private": true,
+  "scripts": {
+    "setup:local": "node --env-file-if-exists=.env.local scripts/local-config.mjs",
+    "dev": "next dev -H 127.0.0.1 -p 3130",
+    "build": "next build",
+    "start": "next start",
+    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "cleanup": "tsx --env-file-if-exists=.env.local scripts/cleanup.ts",
+    "test:browser": "node --env-file-if-exists=.env.local scripts/browser-check.mjs",
+    "test": "tsx --env-file-if-exists=.env.local --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@radix-ui/react-dialog": "^1.3.4",
+    "@tailwindcss/postcss": "^4.3.5",
+    "mongodb": "^7.10.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

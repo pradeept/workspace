@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    image: secure-doc-web:local
+    env_file: .env.local
+    environment:
+      MONGO_URL: mongodb://mongo:27018/?replicaSet=rs0&directConnection=true
+      S3_ENDPOINT: http://seaweed:8333
+    ports: ["127.0.0.1:3130:3130"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+      seaweed:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3130/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  mongo:
+    image: mongo:8
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27018"]
+    ports: ["127.0.0.1:27018:27018"]
+    volumes: ["./.local-data/mongo:/data/db"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --port 27018 --eval 'try { rs.status().ok } catch { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"localhost:27018\"}]}).ok }' | grep 1"]
+      interval: 4s
+      timeout: 5s
+      retries: 30
+  seaweed:
+    image: chrislusf/seaweedfs:4.17
+    command: ["server", "-dir=/data", "-s3", "-s3.config=/etc/weed/s3.json", "-master.volumeSizeLimitMB=64", "-volume.max=8"]
+    ports: ["127.0.0.1:8333:8333"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -S -O /dev/null http://127.0.0.1:8333/ 2>&1 | grep -q '403 Forbidden'"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - ./.local-data/seaweed:/data
+      - ./.local-data/config:/etc/weed:ro
